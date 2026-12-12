@@ -38,6 +38,9 @@ export const LATEST_VIDEO_URL = 'https://youtu.be/dd2x_YW6D4Q'
 //    - EMAIL_PROVIDER = 'convertkit'
 //
 // Each provider expects different field names; src/lib/emailProviders.js handles that for you.
+
+// The one promise every signup form makes. Change it here and every form updates.
+export const EMAIL_PROMISE = 'Free weekly relationship tips and date ideas, straight to your inbox.'
 export const EMAIL_PROVIDER = 'mailerlite' // 'formspree' | 'mailerlite' | 'convertkit'
 export const EMAIL_FORM_ACTION = 'https://assets.mailerlite.com/jsonp/2864594/forms/206679552707004307/subscribe'
 

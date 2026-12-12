@@ -18,12 +18,9 @@ export default {
     title: 'Free Love Language Quiz',
     description: 'Find out how you most like to give and receive love. 14 quick questions, instant free result.',
   },
-  // Shown above the email signup under the result
+  // Email signup under the result. The promise text comes from EMAIL_PROMISE in src/config.js
   upsell: {
-    title: 'Get your full love language report + tips for your partner',
-    subtitle:
-      'A deeper breakdown of your result, what drains you, and simple ways your partner can love you better. Free, straight to your inbox.',
-    buttonLabel: 'Send me my full report',
+    title: 'Want more tips like this?',
   },
   showBreakdown: true,
 

@@ -169,9 +169,7 @@ export default function DateIdeas() {
 
       <EmailSignup
         className="mt-14"
-        title="Get 3 fresh date ideas every week"
-        subtitle="Plus the occasional relationship tip that actually helps. No spam, ever."
-        buttonLabel="Send me ideas"
+        title="Want more date ideas?"
         source="date-ideas"
       />
     </div>

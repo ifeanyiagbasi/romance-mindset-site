@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { submitSignup } from '../lib/emailProviders'
+import { EMAIL_PROMISE } from '../config'
 
 /**
  * Reusable email signup box.
@@ -8,7 +9,7 @@ import { submitSignup } from '../lib/emailProviders'
  * Instructions for Formspree, MailerLite and ConvertKit are in the comments there.
  *
  * Props:
- *  title, subtitle, buttonLabel: the text shown
+ *  title, subtitle, buttonLabel: the text shown (subtitle defaults to EMAIL_PROMISE in src/config.js)
  *  source:  a label saved with the signup (Formspree) so you know where it came from,
  *           e.g. "home", "quiz-result-words". For MailerLite/ConvertKit, use a
  *           separate form or group if you want to tell sources apart.
@@ -16,10 +17,10 @@ import { submitSignup } from '../lib/emailProviders'
  */
 export default function EmailSignup({
   title = 'Get weekly love notes',
-  subtitle = 'One short email a week: real relationship advice, new date ideas and first access to new videos.',
+  subtitle = EMAIL_PROMISE,
   buttonLabel = 'Sign me up',
   successTitle = 'You’re in! 💌',
-  successText = 'Check your inbox (and your spam folder, just in case) for a hello from us.',
+  successText = 'Thanks for joining. Look out for our weekly tips in your inbox (and check your spam folder, just in case).',
   source = 'website',
   variant = 'card',
   className = '',

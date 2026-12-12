@@ -15,9 +15,7 @@ export default {
     description: 'Overtexter, sweet-spot texter or total mystery? Take the 1-minute texting quiz and find out.',
   },
   upsell: {
-    title: 'Get the free “What to text instead” cheat sheet',
-    subtitle: 'Easy, natural messages for every stage of dating, from first “hey” to keeping the spark alive. Sent to your inbox.',
-    buttonLabel: 'Send me the cheat sheet',
+    title: 'Want more tips like this?',
   },
   showBreakdown: false,
   signsTitle: 'Try this',

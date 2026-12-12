@@ -58,8 +58,7 @@ export default function Article() {
       <EmailSignup
         className="mt-8"
         variant="dark"
-        title="Liked this? Get the next one first"
-        subtitle="One short email a week with advice like this, new date ideas and new videos."
+        title="Liked this? Get more every week"
         source={`article-${article.slug}`}
       />
 
