@@ -3,6 +3,7 @@ import Seo from '../components/Seo'
 import Markdown from '../components/Markdown'
 import EmailSignup from '../components/EmailSignup'
 import { YouTubeIcon } from '../components/ui/Decor'
+import { YOUTUBE_URL } from '../config'
 import { getArticle, readingTime, sortedArticles } from '../data/articles'
 import { formatDate } from './AdviceList'
 import NotFound from './NotFound'
@@ -13,6 +14,8 @@ export default function Article() {
   if (!article) return <NotFound />
 
   const more = sortedArticles.filter((a) => a.slug !== slug).slice(0, 2)
+  // Linking to the channel page rather than a specific video? Then don't name a video on the card.
+  const isChannel = article.videoUrl === YOUTUBE_URL
 
   return (
     <article className="mx-auto max-w-2xl px-4 pt-8 pb-6 sm:pt-14">
@@ -46,9 +49,11 @@ export default function Article() {
             <YouTubeIcon className="h-8 w-8" />
           </span>
           <span className="flex-1">
-            <span className="block text-xs font-semibold tracking-wider text-wine-600 uppercase">Watch the video</span>
+            <span className="block text-xs font-semibold tracking-wider text-wine-600 uppercase">
+              {isChannel ? 'On YouTube' : 'Watch the video'}
+            </span>
             <span className="block font-serif text-lg leading-snug font-semibold text-wine-900">
-              {article.videoTitle || 'Watch the related video on YouTube'}
+              {isChannel ? 'More relationship advice on our YouTube channel' : article.videoTitle || 'Watch the related video on YouTube'}
             </span>
           </span>
           <span className="font-semibold text-wine-700" aria-hidden="true">→</span>

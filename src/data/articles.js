@@ -3,7 +3,9 @@
 //  To add an article, copy one of the objects below and change it.
 //    slug:      the URL: /advice/<slug>  (lowercase, dashes, no spaces, never change after publishing)
 //    date:      'YYYY-MM-DD' (newest shows first)
-//    videoUrl:  the related YouTube video (leave '' if there isn't one)
+//    videoUrl:  the related YouTube video (leave '' if there isn't one).
+//               YOUTUBE_URL = your channel page; the card then says "on our YouTube channel".
+//    videoTitle: the video's title, shown on the card (only used for a specific video)
 //    body:      written in Markdown between the backticks `...`
 //
 //  Markdown cheat sheet:
@@ -12,6 +14,8 @@
 //    [link text](/quiz)  ← links starting with / stay on your site
 // ─────────────────────────────────────────────────────────────
 
+import { YOUTUBE_URL } from '../config.js'
+
 export const articles = [
   {
     slug: 'stop-overthinking-texts',
@@ -19,7 +23,7 @@ export const articles = [
     summary: 'Left on read, a “k.”, a reply that took six hours. Here’s how to stop decoding every message and get your peace back.',
     date: '2026-12-10',
     emoji: '📱',
-    videoUrl: 'https://www.youtube.com/@YOUR_CHANNEL',
+    videoUrl: YOUTUBE_URL, // channel page for now: replace with this article's video link
     videoTitle: 'Why you overthink texts (and how to stop)',
     body: `
 You send a message. You wait. Then you check whether they’ve read it, reread what you sent and start drafting theories. Sound familiar?
@@ -57,7 +61,7 @@ Curious whether *you* might be the one texting too much? [Take our 1-minute text
     summary: 'Grand gestures are nice, but it’s the tiny, boring, everyday things that keep couples close. Start with these five.',
     date: '2026-12-03',
     emoji: '🔥',
-    videoUrl: 'https://www.youtube.com/@YOUR_CHANNEL',
+    videoUrl: YOUTUBE_URL, // channel page for now: replace with this article's video link
     videoTitle: 'The tiny habits happy couples swear by',
     body: `
 Most relationships don’t lose their spark in one dramatic moment. It fades slowly, through busy weeks, distracted evenings and a lot of “what do you want for dinner?”
@@ -101,7 +105,7 @@ Not sure which of these would mean the most to your partner? Their love language
     summary: 'You’ve been seeing someone for a while and you need to know where it’s going. Here’s how to have the talk calmly and confidently.',
     date: '2026-11-26',
     emoji: '💬',
-    videoUrl: 'https://www.youtube.com/@YOUR_CHANNEL',
+    videoUrl: YOUTUBE_URL, // channel page for now: replace with this article's video link
     videoTitle: 'How to have the “what are we” talk',
     body: `
 There comes a point in every situationship where you need clarity. Asking for it isn’t needy. It’s respecting your own time.
