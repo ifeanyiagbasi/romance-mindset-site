@@ -7,7 +7,7 @@ export const SITE_TAGLINE = 'Love smarter, not harder.'
 
 // Your live domain, with no trailing slash. Used for canonical URLs and share tags.
 // If you deploy to Vercel without a custom domain yet, use e.g. 'https://romance-mindset.vercel.app'
-export const SITE_URL = 'https://theromancemindset.com'
+export const SITE_URL = 'https://romance-mindset-site.vercel.app'
 
 // Your YouTube channel and the video you're promoting right now (used on /links)
 export const YOUTUBE_URL = 'https://www.youtube.com/@TheRomanceMindset'
