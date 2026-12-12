@@ -86,10 +86,14 @@ Until `EMAIL_FORM_ACTION` is set, signup forms run in **demo mode**: they show t
 2. Set `EMAIL_PROVIDER = 'formspree'` and `EMAIL_FORM_ACTION = '<that URL>'`.
 3. Each signup also records a `source` field (e.g. `home`, `love-language-result-words`, `product-waitlist-home`), so you can see which page it came from.
 
-**MailerLite**
+**MailerLite** (currently connected)
 1. Forms → Embedded forms → create a form → open its HTML code.
 2. Copy the `action="…"` URL (`https://assets.mailerlite.com/jsonp/…/subscribe`).
 3. Set `EMAIL_PROVIDER = 'mailerlite'` and paste the URL.
+4. In the form's settings in MailerLite, **turn off reCAPTCHA**. The site uses its own designed forms, which can't show MailerLite's captcha, so signups would be rejected. The site already has its own hidden spam trap.
+5. Signups join whichever **group** the form is set to add people to. Change that in MailerLite, with no code changes needed.
+6. The site's "First name" box is sent as MailerLite's built-in **Name** field. To be safe, also add a Name field to the form in MailerLite.
+7. Every signup form on the site goes to this one form/group. MailerLite doesn't record which page someone signed up on.
 
 **ConvertKit / Kit**
 1. Create an inline form → Publish → HTML.

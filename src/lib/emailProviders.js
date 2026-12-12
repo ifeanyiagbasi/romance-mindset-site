@@ -3,7 +3,14 @@ import { EMAIL_PROVIDER, EMAIL_FORM_ACTION } from '../config'
 // Field names each provider expects. You shouldn't need to touch this.
 const PROVIDERS = {
   formspree: (name, email, source) => ({ name, email, source }),
-  mailerlite: (name, email) => ({ 'fields[name]': name, 'fields[email]': email, 'ml-submit': '1', anticsrf: 'true' }),
+  // Name is only sent when filled in, so an empty box never wipes a name MailerLite already has.
+  // Signups go into whichever group the MailerLite form is set to add people to.
+  mailerlite: (name, email) => ({
+    'fields[email]': email,
+    ...(name ? { 'fields[name]': name } : {}),
+    'ml-submit': '1',
+    anticsrf: 'true',
+  }),
   convertkit: (name, email) => ({ first_name: name, email_address: email }),
 }
 
@@ -38,9 +45,20 @@ export async function submitSignup({ name, email, source }) {
     throw new Error('Something went wrong on our side. Please try again in a moment.')
   }
 
-  // MailerLite returns 200 with { success: false } when the email is invalid
+  // MailerLite answers 200 with { success: false, errors: {...} } when it rejects a signup
   const data = await res.json().catch(() => ({}))
   if (data && data.success === false) {
-    throw new Error('That email didn’t go through. Please double-check it.')
+    const details = JSON.stringify(data.errors || {})
+    if (/captcha/i.test(details)) {
+      // The MailerLite form has reCAPTCHA switched on, which custom-designed forms can't pass.
+      console.error('[EmailSignup] MailerLite rejected the signup because the form requires reCAPTCHA. ' +
+        'Turn reCAPTCHA off in the form’s settings in MailerLite.', data.errors)
+      throw new Error('Signups are briefly unavailable. Please try again later.')
+    }
+    if (/email/i.test(details)) {
+      throw new Error('That email doesn’t look quite right. Mind checking it?')
+    }
+    console.error('[EmailSignup] Signup rejected:', data.errors)
+    throw new Error('That didn’t go through. Please try again in a moment.')
   }
 }

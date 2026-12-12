@@ -38,8 +38,8 @@ export const LATEST_VIDEO_URL = 'https://youtu.be/dd2x_YW6D4Q'
 //    - EMAIL_PROVIDER = 'convertkit'
 //
 // Each provider expects different field names; src/lib/emailProviders.js handles that for you.
-export const EMAIL_PROVIDER = 'formspree' // 'formspree' | 'mailerlite' | 'convertkit'
-export const EMAIL_FORM_ACTION = ''
+export const EMAIL_PROVIDER = 'mailerlite' // 'formspree' | 'mailerlite' | 'convertkit'
+export const EMAIL_FORM_ACTION = 'https://assets.mailerlite.com/jsonp/2864594/forms/206679552707004307/subscribe'
 
 // ─────────────────────────────────────────────────────────────
 //  PRODUCT
